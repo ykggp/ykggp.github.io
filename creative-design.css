@@ -312,3 +312,25 @@ body.design-detail-active .site-header { opacity: 0; pointer-events: none; trans
   #design-content.is-closing .design-card { animation: none; }
   .design-art, .design-detail { transition: none; }
 }
+
+/* Keep the next black section visible below the visual card. */
+.design-stage-compact {
+  min-height: 70svh;
+  padding: 80px 24px 36px;
+}
+.design-stage-compact .design-grid {
+  grid-template-columns: 1fr;
+  width: min(420px, 100%);
+  max-width: 420px;
+  margin: clamp(12px, 3svh, 32px) auto 0;
+}
+.design-stage-compact .design-card-visual { margin-left: 0; }
+.design-stage-compact .design-art { aspect-ratio: 1.5; }
+.design-stage-compact .design-card-title { padding-top: 18px; }
+@media (max-width: 560px) {
+  .design-stage-compact { min-height: 68svh; padding-inline: 22px; }
+  .design-stage-compact .design-grid { max-width: 360px; }
+}
+@media (max-height: 560px) and (min-width: 561px) {
+  .design-stage-compact .design-grid { width: min(420px, 62svh, 100%); }
+}
