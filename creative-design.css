@@ -115,6 +115,23 @@
   object-fit: cover;
 }
 
+.design-art-text {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.design-cover-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .25em;
+  color: #0033ff;
+  font-size: clamp(22px, 2.8vw, 42px);
+  font-weight: 800;
+  line-height: 1.45;
+  text-align: center;
+}
+
 #moon-phases,
 #moon-phases-detail {
   display: block;
