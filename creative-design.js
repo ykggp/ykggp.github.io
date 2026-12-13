@@ -15,7 +15,7 @@
 
   const items = {
     '01': 'vibe coding工具',
-    '02': '视觉创意'
+    '02': '视觉设计——海报、前端设计'
   };
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
