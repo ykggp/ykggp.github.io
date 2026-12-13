@@ -141,6 +141,7 @@
 }
 .design-cover-number { font-size: .35em; letter-spacing: .12em; }
 .design-cover-subtitle { font-size: .46em; letter-spacing: .03em; }
+.design-cover-code { font-size: clamp(24px, 3.2vw, 44px); }
 
 #moon-phases,
 #moon-phases-detail {
