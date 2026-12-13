@@ -49,7 +49,7 @@
     row.setAttribute('aria-haspopup', 'dialog');
     const tags = item.image ? item.tags : '示例　/　' + item.tags;
     const art = item.image
-      ? '<span class="social-art social-map"><img src="' + item.image + '" alt="' + item.alt + '"></span>'
+      ? '<span class="social-art social-map"><img loading=lazy decoding=async src="' + item.image + '" alt="' + item.alt + '"></span>'
       : cover(i);
     row.innerHTML = `<small>0${i+1}</small><span><b>${item.title}</b><small>${tags}</small></span>${art}<i aria-hidden="true">↗</i>`;
     row.onclick = () => {

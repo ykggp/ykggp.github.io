@@ -25,17 +25,26 @@
   dialog.innerHTML = '<button class="game-close" type="button" aria-label="关闭预览">×</button>';
   document.body.append(dialog);
 
-  const images = [
-    './assets/arachne-reference.png',
-    './assets/gameplay-1.png',
-    './assets/gameplay-2.png',
-    './assets/gameplay-3.png'
-  ];
+  const names = ['arachne-reference', 'gameplay-1', 'gameplay-2', 'gameplay-3'];
+  const images = names.map(name => './assets/' + name + '-preview.webp');
+  let warmed = false;
+  function warmGallery() {
+    if (warmed || document.body.dataset.page !== 'portfolio') return;
+    warmed = true;
+    for (const src of images.slice(1)) {
+      const preview = new Image();
+      preview.fetchPriority = 'low';
+      preview.src = src;
+    }
+  }
+  window.addEventListener('sitepagechange', warmGallery);
   const bundledCount = images.length;
 
   const keys = Array(bundledCount).fill(null);
   let current = 0;
-  function show(index, direction = Math.sign(index - current)) {
+  let request = 0;
+  async function show(index, direction = Math.sign(index - current)) {
+    const ticket = ++request;
     current = (index + images.length) % images.length;
 
     const slide = document.createElement('span');
@@ -43,6 +52,15 @@
     const img = new Image();
     img.alt = '视觉小说节奏小游戏 ' + (current + 1) + ' / ' + images.length;
     img.src = images[current];
+    try {
+      await img.decode();
+    } catch {
+      if (ticket !== request || current >= bundledCount) return;
+      img.src = './assets/' + names[current] + '.png';
+      try { await img.decode(); } catch { return; }
+    }
+    if (ticket !== request) return;
+    warmGallery();
     if (current === 0) {
       // Frame only the artwork within the supplied 748 × 498 screenshot.
       const art = document.createElement('span');
@@ -52,6 +70,7 @@
     } else slide.append(img);
     const old = open.lastElementChild;
     open.replaceChildren(slide);
+    if (dialog.open) loadDetail();
     if (old && direction && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       open.prepend(old);
       const timing = {duration: 600, easing: 'cubic-bezier(.22,.65,.32,1)'};
@@ -99,12 +118,24 @@
     swiped = Math.abs(distance) > 40;
     if (swiped) step(distance < 0 ? 1 : -1);
   };
+  async function loadDetail() {
+    if (!current || current >= bundledCount) return;
+    const ticket = request;
+    const preview = open.lastElementChild?.querySelector('img');
+    if (!preview) return;
+    const detail = new Image();
+    detail.alt = preview.alt;
+    detail.src = './assets/' + names[current] + '-full.webp';
+    try { await detail.decode(); } catch { return; }
+    if (dialog.open && ticket === request) preview.replaceWith(detail);
+  }
   open.onclick = event => {
     if (event.detail && swiped) return;
     if (dialog.open) return dialog.close();
     dialog.prepend(gallery);
     open.setAttribute('aria-label', '退出大图预览');
     dialog.showModal();
+    loadDetail();
     open.focus({preventScroll:true});
   };
   dialog.querySelector('button').onclick = () => dialog.close();
