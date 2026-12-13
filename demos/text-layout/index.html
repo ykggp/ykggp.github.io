@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#e8e7e2" />
+  <title>散字诗句生成器</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="panel" aria-label="文字与排版设置">
+      <div class="panel-top"><span class="mark">散字</span><span class="caption">TEXT COMPOSITION</span></div>
+
+      <label class="section-label" for="title-text">主句 <span>前三种样式可用换行分组</span></label>
+      <textarea id="title-text" rows="3" maxlength="50" spellcheck="false">让
+好事
+发生</textarea>
+
+      <div class="section-label">主句构成</div>
+      <div class="style-list" role="group" aria-label="主句构成样式">
+        <button type="button" class="style-button is-active" data-style="stair" aria-pressed="true"><span class="style-icon stair-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>阶梯散排</span></button>
+        <button type="button" class="style-button" data-style="crop" aria-pressed="false"><span class="style-icon crop-icon" aria-hidden="true"><i>字</i></span><span>巨字裁切</span></button>
+        <button type="button" class="style-button" data-style="stack" aria-pressed="false"><span class="style-icon stack-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>紧密堆叠</span></button>
+        <button type="button" class="style-button" data-style="horizontal" aria-pressed="false"><span class="style-icon horizontal-icon" aria-hidden="true"><i>字字字</i></span><span>横排</span></button>
+        <button type="button" class="style-button" data-style="vertical" aria-pressed="false"><span class="style-icon vertical-icon" aria-hidden="true"><i>字字字</i></span><span>竖排</span></button>
+      </div>
+
+      <div class="tune-row">
+        <label class="color-field">主句颜色 <input id="title-color" type="color" value="#a61118" aria-label="主句颜色" /></label>
+        <label class="size-field">主句大小 <input id="title-size" type="range" min="76" max="190" value="132" aria-label="主句大小" /><output id="title-size-value">132</output></label>
+      </div>
+
+      <div class="section-label subtitle-heading"><span>副句</span><span>最多 6 句，可分开排布</span></div>
+      <div id="subtitle-list" class="subtitle-list"></div>
+      <button id="add-subtitle" class="add-button" type="button">＋ 添加副句</button>
+
+      <label class="section-label signature-label" for="signature">署名 <span>选填</span></label>
+      <input id="signature" class="signature-input" type="text" maxlength="40" placeholder="写下名字或出处" />
+
+      <div class="actions">
+        <button id="regenerate" class="primary-action" type="button">重新构成 <span aria-hidden="true">↗</span></button>
+        <button id="download" class="download-action" type="button">下载 PNG <span aria-hidden="true">↓</span></button>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="preview" aria-label="生成结果">
+      <div class="preview-top"><span>LIVE PREVIEW</span><span>900 × 1200</span></div>
+      <div class="canvas-wrap"><canvas id="poster" width="900" height="1200" role="img" aria-label="散字诗句构成预览"></canvas></div>
+      <div class="preview-bottom"><span>汇文明朝 · 本地排版</span><span>文字由你输入</span></div>
+    </section>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
