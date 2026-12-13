@@ -25,9 +25,15 @@
   dialog.innerHTML = '<button class="game-close" type="button" aria-label="关闭预览">×</button>';
   document.body.append(dialog);
 
-  const images = ['./assets/arachne-reference.png'];
+  const images = [
+    './assets/arachne-reference.png',
+    './assets/gameplay-1.png',
+    './assets/gameplay-2.png',
+    './assets/gameplay-3.png'
+  ];
+  const bundledCount = images.length;
 
-  const keys = [null];
+  const keys = Array(bundledCount).fill(null);
   let current = 0;
   function show(index, direction = Math.sign(index - current)) {
     current = (index + images.length) % images.length;
