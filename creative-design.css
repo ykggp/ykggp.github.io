@@ -315,7 +315,7 @@ body.design-detail-active .site-header { opacity: 0; pointer-events: none; trans
 
 /* Keep the next black section visible below the visual card. */
 .design-stage-compact {
-  min-height: 70svh;
+  min-height: 82svh;
   padding: 80px 24px 36px;
 }
 .design-stage-compact .design-grid {
@@ -328,7 +328,7 @@ body.design-detail-active .site-header { opacity: 0; pointer-events: none; trans
 .design-stage-compact .design-art { aspect-ratio: 1.5; }
 .design-stage-compact .design-card-title { padding-top: 18px; }
 @media (max-width: 560px) {
-  .design-stage-compact { min-height: 68svh; padding-inline: 22px; }
+  .design-stage-compact { min-height: 80svh; padding-inline: 22px; }
   .design-stage-compact .design-grid { max-width: 360px; }
 }
 @media (max-height: 560px) and (min-width: 561px) {
