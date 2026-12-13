@@ -48,6 +48,7 @@
     if (!Object.hasOwn(items, item)) return;
 
     activeDetail = item === '03' ? socialDetail : detail;
+    window.dispatchEvent(new CustomEvent('siteprojectopen', {detail: {item}}));
     detail.dataset.item = item;
     detail.querySelector('.visual-collections').hidden = item !== '02';
     const run = ++sequence;

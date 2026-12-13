@@ -8,7 +8,8 @@
     {
       title: '《燕云十六声》无名春山地图攻略',
       tags: '20,630 浏览 · 957 点赞 · 381 收藏 · 46 评论',
-      image: './assets/wuming-chunshan-note.png',
+      image: './assets/wuming-chunshan-note-thumb.webp',
+      detailImage: './assets/wuming-chunshan-note-detail.webp',
       alt: '桑榆村探索路线与点位地图',
       headings: ['时效性', '差异性'],
       sections: [
@@ -19,7 +20,8 @@
     {
       title: '《燕云十六声》孤云门派话题创作',
       tags: '18,358 浏览 · 937 点赞 · 63 收藏 · 134 评论',
-      image: './assets/guyun-note.jpg',
+      image: './assets/guyun-note-thumb.webp',
+      detailImage: './assets/guyun-note.jpg',
       alt: '孤云其实是修仙，归隐就是入魔道了。小红书笔记截图',
       headings: ['时效性', '封面排版'],
       sections: [
@@ -53,8 +55,11 @@
       : cover(i);
     row.innerHTML = `<small>0${i+1}</small><span><b>${item.title}</b><small>${tags}</small></span>${art}<i aria-hidden="true">↗</i>`;
     row.onclick = () => {
+      const detailArt = item.image
+        ? '<span class="social-art social-map"><img src="' + item.detailImage + '" alt="' + item.alt + '" width="1152" height="2520" decoding="async" fetchpriority="high"></span>'
+        : art;
       reader.querySelector('article').innerHTML = `<small>${tags}</small>
-        <h2 id="case-title">${item.title}</h2>${art}` +
+        <h2 id="case-title">${item.title}</h2>${detailArt}` +
         item.sections.map((copy,j) => `<h3>0${j+1}　${(item.headings || headings)[j]}</h3><p>${copy}</p>`).join('');
       reader.showModal();
       reader.scrollTop = 0;
@@ -62,5 +67,16 @@
     list.append(row);
   });
 
+  let warmed = false;
+  window.addEventListener('siteprojectopen', event => {
+    if (event.detail.item !== '03' || warmed) return;
+    warmed = true;
+    for (const item of cases) {
+      if (!item.detailImage) continue;
+      const img = new Image();
+      img.fetchPriority = 'low';
+      img.src = item.detailImage;
+    }
+  });
   window.addEventListener('sitepagechange', () => { if (page.hidden) reader.close(); });
 })();
