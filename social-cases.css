@@ -8,6 +8,14 @@
   background: #000;
 }
 .social-inner { max-width: 980px; margin: auto; }
+.social-accounts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 280px));
+  justify-content: center;
+  gap: clamp(20px, 4vw, 48px);
+  margin: 0 0 clamp(36px, 6vw, 64px);
+}
+.social-accounts img { display: block; width: 100%; height: auto; border-radius: 10px; }
 .social-heading {
   display: flex; justify-content: space-between; align-items: baseline;
   margin-bottom: clamp(36px, 6vw, 72px);
