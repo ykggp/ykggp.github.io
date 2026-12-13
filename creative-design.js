@@ -46,6 +46,8 @@
     if (!Object.hasOwn(items, item)) return;
 
     activeDetail = item === '03' ? socialDetail : detail;
+    detail.dataset.item = item;
+    detail.querySelector('.visual-collections').hidden = item !== '02';
     const run = ++sequence;
     state = 'opening';
     activeTrigger = trigger;
