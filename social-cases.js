@@ -62,14 +62,5 @@
     list.append(row);
   });
 
-  // Let tall layouts scroll to the last card before pinning the first screen.
-  function positionStage() {
-    stage.style.setProperty('--stage-top', Math.min(0, innerHeight - stage.offsetHeight) + 'px');
-  }
-  new ResizeObserver(positionStage).observe(stage);
-  window.addEventListener('resize', positionStage);
-  window.addEventListener('sitepagechange', () => {
-    if (page.hidden) reader.close();
-    else positionStage();
-  });
+  window.addEventListener('sitepagechange', () => { if (page.hidden) reader.close(); });
 })();

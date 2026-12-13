@@ -54,7 +54,7 @@ html:has(.social-reader[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) {
   .social-reader[open] article { animation: social-rise .7s ease-out both; }
   @keyframes social-rise { from { opacity: 0; transform: translateY(22px); } }
-  .design-stage { position: sticky; top: var(--stage-top, 0px); }
+
 }
 @media (max-width: 640px) {
   .social-row { grid-template-columns: 1fr 25% 16px; padding: 22px 0; }
@@ -65,3 +65,4 @@ html:has(.social-reader[open]) { overflow: hidden; }
 }
 @media (hover: none) { .social-row :is(svg,img) { filter: none; } }
 @media (prefers-reduced-motion: reduce) { .social-row :is(b,i,svg,img) { transition: none; } }
+body.design-detail-active .social-detail { visibility: visible; }

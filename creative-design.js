@@ -3,8 +3,11 @@
 
   const page = document.getElementById('design-content');
   const grid = page?.querySelector('.design-grid');
-  const detail = page?.querySelector('.design-detail');
-  const back = page?.querySelector('.design-back');
+  const detail = page?.querySelector('.design-detail:not(.social-detail)');
+  const back = detail?.querySelector('.design-back');
+  const socialDetail = page?.querySelector('.social-detail');
+  const socialBack = socialDetail?.querySelector('.social-back');
+  let activeDetail = detail;
   const number = page?.querySelector('.design-detail-number');
   const title = page?.querySelector('#design-detail-title');
   const detailMoon = page?.querySelector('#moon-phases-detail');
@@ -15,7 +18,8 @@
 
   const items = {
     '01': 'vibe coding工具',
-    '02': '视觉设计——海报、前端设计'
+    '02': '视觉设计——海报、前端设计',
+    '03': '自媒体运营拆解'
   };
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -27,9 +31,11 @@
     sequence++;
     state = 'idle';
     page.classList.remove('is-opening', 'is-open', 'is-closing');
-    detail.classList.remove('is-visible');
-    detail.hidden = true;
-    detail.inert = true;
+    for (const panel of [detail, socialDetail]) {
+      panel.classList.remove('is-visible');
+      panel.hidden = true;
+      panel.inert = true;
+    }
     grid.inert = false;
     document.body.classList.remove('design-detail-active');
   }
@@ -39,6 +45,7 @@
     const item = trigger.dataset.designItem;
     if (!Object.hasOwn(items, item)) return;
 
+    activeDetail = item === '03' ? socialDetail : detail;
     const run = ++sequence;
     state = 'opening';
     activeTrigger = trigger;
@@ -56,30 +63,31 @@
       if (run !== sequence) return;
     }
 
-    detail.hidden = false;
-    detail.inert = false;
+    activeDetail.hidden = false;
+    activeDetail.inert = false;
     requestAnimationFrame(() => {
-      if (run === sequence) detail.classList.add('is-visible');
+      if (run === sequence) activeDetail.classList.add('is-visible');
     });
 
     if (!reducedMotion.matches) {
       await wait(900);
       if (run !== sequence) return;
     } else {
-      detail.classList.add('is-visible');
+      activeDetail.classList.add('is-visible');
     }
 
     page.classList.remove('is-opening');
     page.classList.add('is-open');
     state = 'open';
-    back.focus({ preventScroll: true });
+    (activeDetail === socialDetail ? socialBack : back).focus({ preventScroll: true });
+    activeDetail.scrollTop = 0;
   }
 
   async function close() {
     if (state !== 'open') return;
     const run = ++sequence;
     state = 'closing';
-    detail.classList.remove('is-visible');
+    activeDetail.classList.remove('is-visible');
     page.classList.remove('is-open');
 
     if (!reducedMotion.matches) {
@@ -88,8 +96,8 @@
       if (run !== sequence) return;
     }
 
-    detail.hidden = true;
-    detail.inert = true;
+    activeDetail.hidden = true;
+    activeDetail.inert = true;
 
     if (!reducedMotion.matches) {
       await wait(1650);
@@ -105,6 +113,7 @@
 
   triggers.forEach(trigger => trigger.addEventListener('click', () => open(trigger)));
   back.addEventListener('click', close);
+  socialBack.addEventListener('click', close);
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && state === 'open') close();
   });
