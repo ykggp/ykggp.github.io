@@ -120,16 +120,23 @@
           </div>
         </div>
         <div class="visual-collections" hidden>
-          <section class="visual-collection" aria-labelledby="frontend-heading">
-            <h2 id="frontend-heading">前端设计</h2>
-            <div class="visual-work"><canvas id="moon-phases-detail" hidden aria-label="动态月相前端设计"></canvas></div>
-          </section>
-          <section class="visual-collection" aria-labelledby="poster-heading">
+       <section class="visual-collection" aria-labelledby="poster-heading">
             <h2 id="poster-heading">海报设计</h2>
             <figure class="visual-poster">
               <img src="./assets/poster-01.webp" alt="海报1号：圣诞派送，红绿手绘苹果与丝带构成的圣诞主题海报" loading="lazy" decoding="async" />
               <figcaption>海报 1号</figcaption>
             </figure>
+          </section>
+   
+          <section class="visual-collection" aria-labelledby="frontend-heading">
+            <h2 id="frontend-heading">前端设计</h2>
+            <div class="visual-works">
+              <div class="visual-work"><canvas id="moon-phases-detail" hidden aria-label="动态月相前端设计"></canvas></div>
+              <figure class="visual-fish">
+                <div class="visual-work"><iframe title="粒子游鱼动态展示" data-fish-src="./demos/particle-fish/index.html"></iframe></div>
+                <figcaption><a href="./demos/particle-fish/index.html" target="_blank" rel="noopener noreferrer">粒子游鱼 ↗</a></figcaption>
+              </figure>
+            </div>
           </section>
         </div>
       </section>
@@ -159,7 +166,7 @@
     <section id="portfolio-analysis" data-paused hidden inert></section>
     <script src="./navigation.js"></script>
     <script src="./entry.js"></script>
-    <script src="./creative-design.js?v=5"></script>
+    <script src="./creative-design.js?v=6"></script>
     <script src="./social-cases.js?v=2"></script>
     <script src="./moon-phases.js?v=5"></script>
     <script src="./portfolio-demo.js?v=5"></script>

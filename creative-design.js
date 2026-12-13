@@ -13,6 +13,7 @@
   const detailMoon = page?.querySelector('#moon-phases-detail');
   const detailResearch = page?.querySelector('#research-desk-detail');
   const researchLink = page?.querySelector('#research-desk-link');
+  const fish = page?.querySelector('[data-fish-src]');
   const triggers = [...(page?.querySelectorAll('.design-trigger') || [])];
   if (!page || !grid || !detail || !back || !number || !title || !triggers.length) return;
 
@@ -28,6 +29,7 @@
   let sequence = 0;
 
   function reset() {
+    fish?.removeAttribute('src');
     sequence++;
     state = 'idle';
     page.classList.remove('is-opening', 'is-open', 'is-closing');
@@ -67,6 +69,7 @@
 
     activeDetail.hidden = false;
     activeDetail.inert = false;
+    if (item === '02' && fish) fish.src = fish.dataset.fishSrc;
     requestAnimationFrame(() => {
       if (run === sequence) activeDetail.classList.add('is-visible');
     });
@@ -87,6 +90,7 @@
 
   async function close() {
     if (state !== 'open') return;
+    fish?.removeAttribute('src');
     const run = ++sequence;
     state = 'closing';
     activeDetail.classList.remove('is-visible');
