@@ -273,6 +273,19 @@ body.design-detail-active .site-header { opacity: 0; pointer-events: none; trans
   object-fit: contain;
 }
 .design-detail-media img[hidden] { display: none; }
+.design-detail-project { min-width: 0; }
+.design-project-link {
+  display: block;
+  width: fit-content;
+  margin: 20px auto 0;
+  color: #fff;
+  font-size: clamp(18px, 2vw, 24px);
+  text-decoration: none;
+  transition: color .4s;
+}
+.design-project-link:hover { color: #416dff; }
+.design-project-link:focus-visible { outline: 2px solid #416dff; outline-offset: 6px; }
+.design-project-link[hidden] { display: none; }
 
 .design-detail.is-visible .design-detail-heading,
 .design-detail.is-visible .design-detail-media { animation: design-detail-reveal .9s cubic-bezier(.2, .8, .2, 1) both; }
