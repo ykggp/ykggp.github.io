@@ -322,7 +322,7 @@ body.design-detail-active .site-header { opacity: 0; pointer-events: none; trans
   grid-template-columns: 1fr;
   width: min(420px, 100%);
   max-width: 420px;
-  margin: clamp(12px, 3svh, 32px) auto 0;
+  margin: clamp(28px, 5svh, 48px) auto 0;
 }
 .design-stage-compact .design-card-visual { margin-left: 0; }
 .design-stage-compact .design-art { aspect-ratio: 1.5; }
