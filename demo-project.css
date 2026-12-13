@@ -1,0 +1,56 @@
+.demo-project {
+  display: grid;
+  grid-template-columns: min(43%, 420px) minmax(0, 1fr);
+  gap: clamp(36px, 6vw, 80px);
+  align-items: start;
+  margin-top: 36px;
+}
+.demo-responsibilities {
+  color: #d1d5df;
+  font: 400 15px/1.85 "Microsoft YaHei", "PingFang SC", sans-serif;
+  line-break: strict;
+}
+.demo-responsibilities p { margin: 0; }
+.demo-responsibilities p + p { margin-top: 16px; }
+.demo-responsibilities strong { color: #fff; white-space: nowrap; margin-left: -.5em; }
+@media (max-width: 800px) {
+  .demo-project { grid-template-columns: 1fr; gap: 28px; }
+  .demo-project .demo-card { width: min(420px, 100%); justify-self: center; }
+  .demo-responsibilities { font-size: 14px; }
+}
+.game-gallery { width: 100%; color: white; }
+.game-gallery button, .game-preview button { border: 0; padding: 0; color: inherit; background: transparent; cursor: pointer; }
+.game-gallery [hidden] { display: none; }
+.game-stage { position: relative; background: #000; }
+.game-stage .game-open { display: block; position: relative; width: 100%; aspect-ratio: 634/413; overflow: hidden; touch-action: pan-y pinch-zoom; cursor: zoom-in; }
+.game-slide { position: absolute; inset: 0; display: grid; grid-template: 100% / 100%; place-items: center; pointer-events: none; }
+.game-slide img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.game-art { display: block; width: 100%; aspect-ratio: 634/413; position: relative; overflow: hidden; }
+.game-art img { position: absolute; width: 117.981%; height: auto; top: -8.475%; left: -7.571%; }
+.game-stage .game-arrow, .game-preview .game-close { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 48px; background: #0006; font: 300 30px/1 Arial,sans-serif; transition: opacity .4s; }
+.game-prev { left: 0; }
+.game-next { right: 0; }
+.game-tools, .game-pages { display: flex; align-items: center; justify-content: center; }
+.game-tools { position: relative; margin-top: 10px; min-height: 32px; }
+.game-pages { max-width: 68%; flex-wrap: wrap; }
+.game-pages button { width: 25px; height: 24px; }
+.game-pages button::before { content: ""; display: block; height: 2px; margin: 0 3px; background: #535963; transition: background .4s; }
+.game-pages [aria-current]::before { background: #477bff; }
+.game-tools .game-add { position: absolute; right: 0; font: 13px/32px sans-serif; color: #bbbfd0; }
+.game-tools .game-add:hover { color: white; }
+.game-tools .game-remove { position: absolute; left: 0; color: #bbbfd0; font: 13px/32px sans-serif; }
+.game-tools .game-pages { max-width: calc(100% - 144px); }
+.game-status { font: 13px/1.6 sans-serif; }
+.game-preview { border: none; padding: 0; background: #000; color: white; width: 100vw; height: 100dvh; max-width: none; max-height: none; }
+.game-preview[open] { display: grid; place-items: center; }
+.game-preview .game-open { height: 85dvh; cursor: zoom-out; }
+.game-preview .game-art { width: min(100%, 130.48dvh); }
+.game-preview .game-close { top: 0; right: 6px; transform: none; }
+.game-preview .game-add, .game-preview .game-remove { display: none; }
+html:has(.game-preview[open]) { overflow: hidden; }
+@media (hover: hover) {
+  .game-stage:not(:hover):not(:focus-within) .game-arrow { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .game-stage .game-arrow, .game-pages button::before { transition: none; }
+}

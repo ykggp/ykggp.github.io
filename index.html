@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>个人网页</title>
+    
+    <style>
+      html, body { min-height: 100%; margin: 0; background: #000; }
+      body.entry-open { overflow: hidden; }
+      #entry-screen { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #e9e9e6; overflow: hidden; }
+      #entry-screen[hidden] { display: none; }
+      #entry-wave { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+      #entry-wave-black { fill: #050505; }
+      #entry-wave-blue { fill: #0b2a87; }
+      #entry-wave-white { fill: #e9e9e6; }
+      #entry-button { position: relative; z-index: 1; padding: 16px 5px 14px 10px; border: 0; border-bottom: 1px solid #002fa7; background: transparent; color: #002fa7; font: 400 clamp(19px, 2vw, 25px)/1 "Segoe UI", Arial, sans-serif; letter-spacing: .24em; cursor: pointer; transition: opacity 250ms ease, transform 250ms ease, border-color 250ms ease; }
+      #entry-button:hover { transform: translateY(-3px); border-color: transparent; }
+      #entry-button:focus-visible { outline: 2px solid #002fa7; outline-offset: 7px; }
+      #entry-status { position: absolute; z-index: 1; top: calc(50% + 55px); margin: 0; color: #002fa7; font: 12px/1.5 "Segoe UI", "Microsoft YaHei", sans-serif; letter-spacing: .08em; text-align: center; transition: opacity 200ms ease; }
+      #entry-status:empty { display: none; }
+      #entry-screen.is-revealing { background: transparent; }
+      #entry-screen.is-revealing #entry-button, #entry-screen.is-revealing #entry-status { opacity: 0; pointer-events: none; }
+      main { position: relative; z-index: 1; min-height: 100vh; min-height: 100svh; }
+      #content > .rain-canvas { position: fixed; inset: 0; z-index: 0; display: block; pointer-events: none; }
+      #welcome-particles { position: fixed; z-index: 1; pointer-events: none; }
+      main[hidden] { display: none; }
+      .site-header { position: fixed; inset: 0 0 auto; z-index: 5; height: 56px; background: #000; }
+      .site-nav { display: flex; width: min(600px, 100%); height: 100%; margin: 0 auto; }
+      .nav-link { display: flex; align-items: center; justify-content: center; flex: 1 1 0; min-width: 0; height: 56px; color: #d7dce7; text-decoration: none; font-family: "Segoe UI Light", "Microsoft YaHei UI Light", "Microsoft YaHei", sans-serif; font-size: 15px; font-weight: 300; letter-spacing: .12em; white-space: nowrap; transition: color 420ms ease, text-shadow 420ms ease; }
+      .nav-link:hover { color: #fff; }
+      .nav-link[aria-current="page"] { color: #3b6cff; text-shadow: 0 0 11px #3263ff99; }
+      .nav-link:focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
+      body[data-page="portfolio"] { background: #000; }
+      @media (max-width: 480px) { .nav-link { font-size: 12px; letter-spacing: .03em; } }
+      @media (prefers-reduced-motion: reduce) { .nav-link, #entry-button, #entry-status { transition: none; } }
+    </style>
+    <link rel="stylesheet" href="./portfolio-demo.css" />
+    <link rel="stylesheet" href="./demo-project.css" />
+    <link rel="stylesheet" href="./creative-design.css" />
+    <link rel="stylesheet" href="./social-cases.css" />
+  <style>.design-grid {grid-template-columns:1fr;max-width:480px}.design-card-visual{margin-left:0}</style></head>
+  <body data-page="home" class="entry-open">
+    <div id="entry-screen" aria-label="进入个人网页">
+      <svg id="entry-wave" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path id="entry-wave-black" d="M0 0 H100 V100 H0 Z" />
+        <path id="entry-wave-blue" d="M0 0 H100 V100 H0 Z" />
+        <path id="entry-wave-white" d="M0 0 H100 V100 H0 Z" />
+      </svg>
+      <button id="entry-button" type="button">Enter</button>
+      <p id="entry-status" role="status" aria-live="polite"></p>
+    </div>
+    <header class="site-header" inert>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="#home" data-page="home" aria-current="page">首页</a>
+        <a class="nav-link" href="#portfolio" data-page="portfolio">游戏专栏</a>
+        <a class="nav-link" href="#design" data-page="design">作品集</a>
+        
+      </nav>
+    </header>
+    <main id="content" inert>
+      <canvas id="welcome-particles" role="img" aria-label="WELCOME"></canvas>
+    </main>
+    <main id="design-content" aria-label="作品集" hidden inert>
+      <div class="design-stage">
+      <div class="design-background" aria-hidden="true">
+        <span>CREATE · IMAGINE · CREATE · IMAGINE</span>
+        <span>DESIGN · EXPERIMENT · DESIGN</span>
+        <span>CREATE · IMAGINE · CREATE · IMAGINE</span>
+        <span>DESIGN · EXPERIMENT · DESIGN</span>
+      </div>
+      <div class="design-layout">
+        <div class="design-grid">
+          
+          <article class="design-card design-card-visual">
+            <button class="design-trigger" type="button" data-design-item="02" aria-label="打开视觉创意">
+              <span class="design-art" aria-hidden="true"><canvas id="moon-phases"></canvas></span>
+              <span class="design-card-title">02 <span>—</span> 视觉创意</span>
+            </button>
+          </article>
+        </div>
+      </div>
+      </div>
+      <section class="social" aria-labelledby="social-title">
+        <div class="social-inner">
+          <header class="social-heading">
+            <h2 id="social-title"><span lang="en">SOCIAL MEDIA</span>自媒体案例拆解</h2>
+            <span aria-hidden="true">03</span>
+          </header>
+          <div id="social-list"></div>
+        </div>
+      </section>
+      <dialog class="social-reader" aria-labelledby="case-title">
+        <form method="dialog"><button autofocus>←　返回目录</button></form>
+        <article></article>
+      </dialog>
+      <section class="design-detail" aria-labelledby="design-detail-title" hidden inert>
+        <button class="design-back" type="button" aria-label="返回作品集列表">← <span>BACK</span></button>
+        <div class="design-detail-layout">
+          <div class="design-detail-heading">
+            <span class="design-detail-number"></span>
+            <h2 id="design-detail-title"></h2>
+          </div>
+          <div class="design-detail-media" aria-hidden="true"><canvas id="moon-phases-detail" hidden></canvas></div>
+        </div>
+      </section>
+    </main>
+    <main id="portfolio-content" hidden inert>
+      <canvas id="portfolio-landscape" aria-hidden="true"></canvas>
+      <nav class="portfolio-ruler" hidden></nav>
+      <section class="demo-showcase" aria-labelledby="demo-title">
+        <header class="demo-heading">
+          <h1 id="demo-title"><span class="demo-initial">D</span><span class="demo-rest">emo</span></h1>
+        </header>
+        <div class="demo-project">
+          <figure class="demo-card">
+            <div class="game-gallery"></div>
+            <figcaption>视觉小说节奏小游戏</figcaption>
+          </figure>
+          <div class="demo-responsibilities">
+            <p><strong>【系统设计】：</strong>完成“记忆纸条-限时打字-成功通关”的小游戏设计。完成主菜单、属性面板、游戏内界面功能确定及UI搭建。</p>
+            <p><strong>【演出效果设计】：</strong>设计对话表现（逐字显示、文字停顿与强调）、角色表现（立绘表情与姿态切换、入场退场、缩放）、镜头与画面（画面震动、淡入淡出、闪白）等，确定规则并编写为skill，与AI协同进行文案录入。</p>
+            <p><strong>【PM】：</strong>拆解游戏所需素材，整理成需求文档，交付美术并与之协商完成。</p>
+          </div>
+          
+        </div>
+        
+      </section>
+    </main>
+    <section id="portfolio-analysis" data-paused hidden inert></section>
+    <script src="./navigation.js"></script>
+    <script src="./entry.js"></script>
+    <script src="./creative-design.js"></script>
+    <script src="./social-cases.js"></script>
+    <script src="./moon-phases.js?v=5"></script>
+    <script src="./portfolio-demo.js"></script>
+    <script src="./portfolio-landscape.js"></script>
+    <script src="./portfolio-ruler.js"></script>
+    
+    
+    <script src="./rain.js"></script>
+    <script src="./welcome.js"></script>
+  </body>
+</html>

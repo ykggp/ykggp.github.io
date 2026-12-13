@@ -1,0 +1,110 @@
+(() => {
+  'use strict';
+
+  const page = document.getElementById('design-content');
+  const grid = page?.querySelector('.design-grid');
+  const detail = page?.querySelector('.design-detail');
+  const back = page?.querySelector('.design-back');
+  const number = page?.querySelector('.design-detail-number');
+  const title = page?.querySelector('#design-detail-title');
+  const detailMoon = page?.querySelector('#moon-phases-detail');
+  const triggers = [...(page?.querySelectorAll('.design-trigger') || [])];
+  if (!page || !grid || !detail || !back || !number || !title || !triggers.length) return;
+
+  const items = {
+    '01': 'vibe coding工具',
+    '02': '视觉创意'
+  };
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+  let state = 'idle';
+  let activeTrigger = null;
+  let sequence = 0;
+
+  function reset() {
+    sequence++;
+    state = 'idle';
+    page.classList.remove('is-opening', 'is-open', 'is-closing');
+    detail.classList.remove('is-visible');
+    detail.hidden = true;
+    detail.inert = true;
+    grid.inert = false;
+    document.body.classList.remove('design-detail-active');
+  }
+
+  async function open(trigger) {
+    if (state !== 'idle' || document.body.dataset.page !== 'design') return;
+    const item = trigger.dataset.designItem;
+    if (!Object.hasOwn(items, item)) return;
+
+    const run = ++sequence;
+    state = 'opening';
+    activeTrigger = trigger;
+    number.textContent = item;
+    title.textContent = items[item];
+    if (detailMoon) detailMoon.hidden = item !== '02';
+    grid.inert = true;
+    document.body.classList.add('design-detail-active');
+
+    if (!reducedMotion.matches) {
+      page.classList.add('is-opening');
+      await wait(2050);
+      if (run !== sequence) return;
+    }
+
+    detail.hidden = false;
+    detail.inert = false;
+    requestAnimationFrame(() => {
+      if (run === sequence) detail.classList.add('is-visible');
+    });
+
+    if (!reducedMotion.matches) {
+      await wait(900);
+      if (run !== sequence) return;
+    } else {
+      detail.classList.add('is-visible');
+    }
+
+    page.classList.remove('is-opening');
+    page.classList.add('is-open');
+    state = 'open';
+    back.focus({ preventScroll: true });
+  }
+
+  async function close() {
+    if (state !== 'open') return;
+    const run = ++sequence;
+    state = 'closing';
+    detail.classList.remove('is-visible');
+    page.classList.remove('is-open');
+
+    if (!reducedMotion.matches) {
+      page.classList.add('is-closing');
+      await wait(700);
+      if (run !== sequence) return;
+    }
+
+    detail.hidden = true;
+    detail.inert = true;
+
+    if (!reducedMotion.matches) {
+      await wait(1650);
+      if (run !== sequence) return;
+    }
+
+    page.classList.remove('is-closing');
+    grid.inert = false;
+    document.body.classList.remove('design-detail-active');
+    state = 'idle';
+    activeTrigger?.focus({ preventScroll: true });
+  }
+
+  triggers.forEach(trigger => trigger.addEventListener('click', () => open(trigger)));
+  back.addEventListener('click', close);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && state === 'open') close();
+  });
+  window.addEventListener('sitepagechange', event => {
+    if (event.detail.page !== 'design') reset();
+  });
+})();

@@ -1,0 +1,82 @@
+body[data-page="portfolio"] { background: #000; }
+
+#portfolio-content {
+  min-height: 100svh;
+  padding: 88px 24px max(120px, 22svh);
+  box-sizing: border-box;
+  overflow-x: hidden;
+  isolation: isolate;
+  background: #000;
+}
+
+#portfolio-landscape { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.demo-showcase { position: relative; z-index: 1; width: min(976px, 100%); margin: 0 auto; color: #f7f7f4; }
+.demo-heading { margin-left: -18px; }
+.demo-heading h1 { display: inline-flex; align-items: baseline; margin: 0; font-family: "Bodoni MT", "Times New Roman", serif; font-weight: 400; line-height: .86; letter-spacing: -.065em; white-space: nowrap; }
+.demo-initial { font-size: clamp(116px, 10vw, 144px); }
+.demo-rest { font-size: clamp(96px, 8.3vw, 120px); }
+
+.demo-card { min-width: 0; margin: 0; text-align: center; }
+.portfolio-ruler[hidden] { display: none; }
+.demo-cover { display: block; width: 100%; aspect-ratio: 316 / 206; overflow: hidden; padding: 0; border: 0; border-radius: 0; background: #dedede; cursor: pointer; }
+.demo-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.demo-cover img[hidden] { display: none; }
+.demo-cover:focus-visible { outline: 2px solid #485e7a; outline-offset: 4px; }
+.demo-card figcaption { margin-top: 18px; color: #f7f7f4; font: 400 17px/1.5 "Microsoft YaHei", "PingFang SC", sans-serif; letter-spacing: .015em; }
+
+.portfolio-ruler { position: fixed; top: 50%; right: clamp(18px, 2.5vw, 44px); z-index: 4; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; transform: translateY(-50%); }
+.ruler-progress { position: absolute; right: -10px; top: 0; width: 5px; height: 5px; border-radius: 50%; background: #75a7e8; box-shadow: 0 0 8px #75a7e888; transform: translateY(-50%); transition: top 160ms linear; pointer-events: none; }
+.ruler-tick { width: 10px; height: 1px; background: #a9b4c6; opacity: .6; }
+.ruler-tick-long { width: 19px; }
+.ruler-major { min-width: 78px; padding: 5px 0 5px 6px; border: 0; background: transparent; color: #c4ccda; text-align: right; font: 400 13px/1.2 "Segoe UI", "Microsoft YaHei", sans-serif; letter-spacing: .09em; cursor: pointer; transition: color 450ms ease, transform 600ms cubic-bezier(.22,1,.36,1); }
+.ruler-major:hover, .ruler-major[aria-current="location"] { color: #fff; transform: translateX(-4px); }
+.ruler-major:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+#portfolio-analysis { min-height: 100svh; padding: 140px max(48px, calc((100vw - 976px) / 2)) 100px; box-sizing: border-box; background: #f4f6fa; color: #000; }
+#portfolio-analysis[hidden] { display: none; }
+#portfolio-analysis h2 { margin: 0; transform: translate(-30px, -100px); font: 400 clamp(58px, 7vw, 96px)/1 "Bodoni MT", "Times New Roman", serif; }
+.analysis-library { width: min(976px, 100%); margin: -12px auto 0; }
+.analysis-menu-row { display: grid; grid-template-columns: 48px minmax(0, 1fr) 180px 24px; align-items: center; gap: 20px; width: 100%; min-height: 124px; box-sizing: border-box; padding: 15px 0; border-top: 1px solid #9caabd; border-bottom: 1px solid #9caabd; background: transparent; color: #111827; text-align: left; text-decoration: none; cursor: pointer; }
+.analysis-menu-row:focus-visible { outline: 2px solid #2354c9; outline-offset: 4px; }
+.analysis-menu-index { align-self: start; margin-top: 23px; color: #63738c; font: 400 13px/1 "Segoe UI", sans-serif; letter-spacing: .1em; }
+.analysis-menu-title { font: 400 clamp(26px, 3.25vw, 43px)/1.25 "Bodoni MT", "Microsoft YaHei", serif; letter-spacing: .025em; }
+.analysis-menu-arrow { justify-self: end; font: 300 24px/1 "Segoe UI", sans-serif; transition: transform 800ms cubic-bezier(.22,1,.36,1); }
+.analysis-menu-row:hover .analysis-menu-arrow { transform: translate(4px, -4px); }
+.analysis-menu-previews { display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
+.analysis-menu-preview { display: grid; place-items: center; width: 50px; height: 69px; box-sizing: border-box; background: #d9e1ef; color: #283b59; text-align: center; font: 400 10px/1.45 "Microsoft YaHei", sans-serif; opacity: .62; transform: translateY(4px); transition: opacity 700ms ease, transform 900ms cubic-bezier(.22,1,.36,1); }
+.analysis-menu-preview:nth-child(2) { background: #bfcee7; }
+.analysis-menu-preview:nth-child(3) { background: #9fb8dc; }
+.analysis-menu-row:hover .analysis-menu-preview { opacity: 1; transform: translateY(0); }
+
+body[data-portfolio-header="analysis"] .site-header { background: #f4f6fa; }
+body[data-portfolio-header="analysis"] .nav-link { color: #253044; }
+body[data-portfolio-header="analysis"] .nav-link:hover { color: #000; }
+body[data-portfolio-header="analysis"] .nav-link[aria-current="page"] { color: #2354c9; text-shadow: none; }
+body[data-portfolio-header="analysis"] .nav-link:focus-visible { outline-color: #000; }
+body[data-portfolio-ruler="analysis"] .ruler-tick { background: #657083; }
+body[data-portfolio-ruler="analysis"] .ruler-progress { background: #2354c9; box-shadow: none; }
+body[data-portfolio-ruler="analysis"] .ruler-major { color: #465365; }
+body[data-portfolio-ruler="analysis"] .ruler-major:hover,
+body[data-portfolio-ruler="analysis"] .ruler-major[aria-current="location"] { color: #000; }
+body[data-portfolio-ruler="analysis"] .ruler-major:focus-visible { outline-color: #000; }
+
+@media (max-width: 720px) {
+  #portfolio-content { padding: 82px 20px max(180px, 24svh); }
+  .demo-showcase { width: min(520px, 100%); }
+  .demo-heading { margin-left: 0; }
+  .demo-initial { font-size: clamp(88px, 22vw, 120px); }
+  .demo-rest { font-size: clamp(74px, 17.5vw, 98px); }
+  .portfolio-ruler { right: 10px; gap: 9px; }
+  .ruler-major { min-width: 60px; font-size: 11px; }
+  #portfolio-analysis { padding: 120px 24px 80px; }
+  #portfolio-analysis h2 { transform: translate(-8px, -65px); }
+  .analysis-library { margin-top: 0; }
+  .analysis-menu-row { grid-template-columns: 28px minmax(0, 1fr) 18px; gap: 12px; min-height: 100px; }
+  .analysis-menu-index { margin-top: 10px; }
+  .analysis-menu-previews { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ruler-major, .ruler-progress { transition: none; }
+  .analysis-menu-arrow, .analysis-menu-preview { transition: none; }
+}
