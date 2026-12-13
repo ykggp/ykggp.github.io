@@ -8,6 +8,7 @@
   const number = page?.querySelector('.design-detail-number');
   const title = page?.querySelector('#design-detail-title');
   const detailMoon = page?.querySelector('#moon-phases-detail');
+  const detailResearch = page?.querySelector('#research-desk-detail');
   const triggers = [...(page?.querySelectorAll('.design-trigger') || [])];
   if (!page || !grid || !detail || !back || !number || !title || !triggers.length) return;
 
@@ -43,6 +44,7 @@
     number.textContent = item;
     title.textContent = items[item];
     if (detailMoon) detailMoon.hidden = item !== '02';
+    if (detailResearch) detailResearch.hidden = item !== '01';
     grid.inert = true;
     document.body.classList.add('design-detail-active');
 

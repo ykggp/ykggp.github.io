@@ -266,6 +266,14 @@ body.design-detail-active .site-header { opacity: 0; pointer-events: none; trans
   background: #fff;
 }
 
+.design-detail-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.design-detail-media img[hidden] { display: none; }
+
 .design-detail.is-visible .design-detail-heading,
 .design-detail.is-visible .design-detail-media { animation: design-detail-reveal .9s cubic-bezier(.2, .8, .2, 1) both; }
 .design-detail.is-visible .design-detail-media { animation-delay: .08s; }
