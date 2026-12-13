@@ -49,7 +49,9 @@
     row.type = 'button';
     row.className = 'social-row';
     row.setAttribute('aria-haspopup', 'dialog');
-    const tags = item.image ? item.tags : '示例　/　' + item.tags;
+    const tags = item.image
+      ? item.tags.replace(/[\d,]+/g, '<strong class="social-metric">$&</strong>')
+      : '示例　/　' + item.tags;
     const art = item.image
       ? '<span class="social-art social-map"><img loading=lazy decoding=async src="' + item.image + '" alt="' + item.alt + '"></span>'
       : cover(i);

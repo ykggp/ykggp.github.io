@@ -27,6 +27,7 @@
 }
 .social-row:last-child { border-bottom: 1px solid #343438; }
 .social-row small, .social-reader small { color: #aaaeb8; letter-spacing: .075em; font-size: 13px; }
+.social-metric { color: #fff; font-weight: 750; }
 .social-row b { display: block; margin-bottom: 12px; font-size: clamp(19px, 2.45vw, 32px); font-weight: 400; transition: color .55s; }
 .social-row i { justify-self: end; font: 300 28px Arial; transition: transform .55s, color .55s; }
 .social-art { display: block; overflow: hidden; aspect-ratio: 8/5; }
