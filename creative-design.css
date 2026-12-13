@@ -387,10 +387,10 @@ body.design-detail-active .site-header { opacity: 0; pointer-events: none; trans
   grid-column: 1 / -1;
   width: calc((100% - clamp(45px, 8vw, 130px)) / 2);
   justify-self: center;
-  margin-top: 12px;
+  margin-top: -32px;
   animation-delay: 240ms;
 }
-.design-cover-social { font-size: .62em; }
+.design-cover-social { font-size: .72em; }
 #design-content.is-opening .design-card-social { animation: design-card-exit-down .8s ease-in-out both; }
 .design-detail.social-detail {
   position: fixed;
