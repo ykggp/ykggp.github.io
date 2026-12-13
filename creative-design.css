@@ -115,22 +115,32 @@
   object-fit: cover;
 }
 
+@font-face {
+  font-family: "Visual Title Serif";
+  src: url("./assets/visual-title-heavy.woff") format("woff");
+  font-weight: 900;
+  font-display: swap;
+}
 .design-art-text {
   display: grid;
   place-items: center;
   padding: 24px;
+  background: #2635e8;
 }
 .design-cover-title {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: .25em;
-  color: #0033ff;
-  font-size: clamp(22px, 2.8vw, 42px);
-  font-weight: 800;
-  line-height: 1.45;
+  gap: .28em;
+  color: #d3f43d;
+  font-family: "Visual Title Serif", "Songti SC", SimSun, serif;
+  font-size: clamp(30px, 4vw, 58px);
+  font-weight: 900;
+  line-height: 1.2;
   text-align: center;
 }
+.design-cover-number { font-size: .35em; letter-spacing: .12em; }
+.design-cover-subtitle { font-size: .46em; letter-spacing: .03em; }
 
 #moon-phases,
 #moon-phases-detail {
