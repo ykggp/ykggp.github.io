@@ -1,9 +1,9 @@
 .social {
   position: relative;
   z-index: 1;
-  min-height: calc(100svh - 56px);
+  min-height: calc(75svh - 42px);
   box-sizing: border-box;
-  padding: clamp(72px, 9vh, 120px) 6vw 12vh;
+  padding: clamp(54px, 6.75vh, 90px) 6vw 9vh;
   color: #f6f6f3;
   background: #000;
 }
