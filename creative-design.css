@@ -432,3 +432,6 @@ body.design-detail-active .site-header { opacity: 0; pointer-events: none; trans
 }
 .visual-work-empty { background: #111; border: 1px solid #343434; box-sizing: border-box; }
 .visual-work canvas { display: block; width: 100%; height: 100%; }
+.visual-poster { width: min(260px, 100%); margin: 0; }
+.visual-poster img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.visual-poster figcaption { margin-top: 12px; color: #d7d7d7; font-size: 15px; }
