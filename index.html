@@ -165,7 +165,23 @@
     </main>
     <main id="portfolio-content" hidden inert>
       <canvas id="portfolio-landscape" aria-hidden="true"></canvas>
-      <nav class="portfolio-ruler" hidden></nav>
+      <nav class="portfolio-ruler" aria-label="作品集页内导航">
+        <span class="ruler-progress" aria-hidden="true"></span>
+        <span class="ruler-tick" aria-hidden="true"></span>
+        <span class="ruler-tick ruler-tick-long" aria-hidden="true"></span>
+        <span class="ruler-tick" aria-hidden="true"></span>
+        <button class="ruler-major" type="button" data-scroll-target="portfolio-content" aria-current="location">DEMO</button>
+        <span class="ruler-tick" aria-hidden="true"></span>
+        <span class="ruler-tick ruler-tick-long" aria-hidden="true"></span>
+        <span class="ruler-tick" aria-hidden="true"></span>
+        <span class="ruler-tick" aria-hidden="true"></span>
+        <span class="ruler-tick ruler-tick-long" aria-hidden="true"></span>
+        <span class="ruler-tick" aria-hidden="true"></span>
+        <button class="ruler-major" type="button" data-scroll-target="portfolio-analysis">拆解案</button>
+        <span class="ruler-tick" aria-hidden="true"></span>
+        <span class="ruler-tick ruler-tick-long" aria-hidden="true"></span>
+        <span class="ruler-tick" aria-hidden="true"></span>
+      </nav>
       <section class="demo-showcase" aria-labelledby="demo-title">
         <header class="demo-heading">
           <h1 id="demo-title"><span class="demo-initial">D</span><span class="demo-rest">emo</span></h1>
@@ -185,7 +201,23 @@
         
       </section>
     </main>
-    <section id="portfolio-analysis" data-paused hidden inert></section>
+    <section id="portfolio-analysis" aria-labelledby="portfolio-analysis-title" hidden inert>
+      <h2 id="portfolio-analysis-title">拆解案</h2>
+      <div class="analysis-library">
+        <div class="analysis-menu">
+          <a class="analysis-menu-row" href="./analysis-baochuan.html" aria-label="阅读燕云宝船宣发复盘">
+            <span class="analysis-menu-index">01</span>
+            <span class="analysis-menu-title">《燕云十六声》宝船宣发复盘</span>
+            <span class="analysis-menu-previews" aria-hidden="true">
+              <span class="analysis-menu-preview"><span>主题定位<br>与合作</span></span>
+              <span class="analysis-menu-preview"><span>分阶段<br>扩散</span></span>
+              <span class="analysis-menu-preview"><span>受众<br>承接</span></span>
+            </span>
+            <span class="analysis-menu-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
     <script src="./navigation.js"></script>
     <script src="./entry.js"></script>
     <script src="./creative-design.js?v=7"></script>
@@ -194,7 +226,7 @@
     <script src="./portfolio-demo.js?v=5"></script>
     <script src="./portfolio-landscape.js"></script>
     <script src="./portfolio-ruler.js"></script>
-    
+    <script src="./portfolio-analysis.js"></script>
     
     <script src="./rain.js"></script>
     <script src="./welcome.js"></script>
