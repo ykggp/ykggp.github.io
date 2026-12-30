@@ -119,7 +119,7 @@
 
 @font-face {
   font-family: "Visual Title Serif";
-  src: url("./assets/visual-title-8465fa17.woff") format("woff");
+  src: url("./assets/visual-title-ai04.woff") format("woff");
   font-weight: 900;
   font-display: swap;
 }
@@ -459,4 +459,25 @@ body.design-detail-active .site-header { opacity: 0; pointer-events: none; trans
 }
 @media (max-width: 480px) {
   .visual-works { grid-template-columns: minmax(0, 360px); }
+}
+
+/* Pair the second-row categories. */
+.design-card-social, .design-card-ai {
+  grid-column: auto;
+  width: 100%;
+  min-width: 0;
+  justify-self: stretch;
+  margin-top: -32px;
+}
+.design-card-ai { animation-delay: 280ms; }
+#design-content.is-opening .design-card-ai { animation: design-card-exit-down .8s ease-in-out both; }
+.ai-detail-title { margin: 48px 0 32px; font: 600 clamp(24px, 3vw, 38px)/1.5 "Microsoft YaHei", sans-serif; }
+.ai-note-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 24px; max-width: 1200px; }
+.ai-note-gallery a { display: block; min-width: 0; }
+.ai-note-gallery img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.ai-note-gallery a:focus-visible { outline: 2px solid #416dff; outline-offset: 5px; }
+@media (max-width: 760px) { .ai-note-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
+@media (max-width: 560px) {
+  .design-card-social, .design-card-ai { margin-top: 0; }
+  .ai-note-gallery { grid-template-columns: minmax(0, 1fr); }
 }

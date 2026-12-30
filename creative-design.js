@@ -3,10 +3,12 @@
 
   const page = document.getElementById('design-content');
   const grid = page?.querySelector('.design-grid');
-  const detail = page?.querySelector('.design-detail:not(.social-detail)');
+  const detail = page?.querySelector('.design-detail:not(.social-detail):not(.ai-detail)');
   const back = detail?.querySelector('.design-back');
   const socialDetail = page?.querySelector('.social-detail');
   const socialBack = socialDetail?.querySelector('.social-back');
+  const aiDetail = page?.querySelector('.ai-detail');
+  const aiBack = aiDetail?.querySelector('.ai-back');
   let activeDetail = detail;
   const number = page?.querySelector('.design-detail-number');
   const title = page?.querySelector('#design-detail-title');
@@ -20,7 +22,8 @@
   const items = {
     '01': 'vibe coding工具',
     '02': '视觉设计——海报、前端设计',
-    '03': '自媒体运营拆解'
+    '03': '自媒体运营拆解',
+    '04': 'AI小红书图文'
   };
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -33,7 +36,7 @@
     sequence++;
     state = 'idle';
     page.classList.remove('is-opening', 'is-open', 'is-closing');
-    for (const panel of [detail, socialDetail]) {
+    for (const panel of [detail, socialDetail, aiDetail]) {
       panel.classList.remove('is-visible');
       panel.hidden = true;
       panel.inert = true;
@@ -47,7 +50,7 @@
     const item = trigger.dataset.designItem;
     if (!Object.hasOwn(items, item)) return;
 
-    activeDetail = item === '03' ? socialDetail : detail;
+    activeDetail = item === '03' ? socialDetail : item === '04' ? aiDetail : detail;
     window.dispatchEvent(new CustomEvent('siteprojectopen', {detail: {item}}));
     detail.dataset.item = item;
     detail.querySelector('.visual-collections').hidden = item !== '02';
@@ -85,7 +88,7 @@
     page.classList.remove('is-opening');
     page.classList.add('is-open');
     state = 'open';
-    (activeDetail === socialDetail ? socialBack : back).focus({ preventScroll: true });
+    activeDetail.querySelector('.design-back').focus({ preventScroll: true });
     activeDetail.scrollTop = 0;
   }
 
@@ -121,6 +124,7 @@
   triggers.forEach(trigger => trigger.addEventListener('click', () => open(trigger)));
   back.addEventListener('click', close);
   socialBack.addEventListener('click', close);
+  aiBack.addEventListener('click', close);
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && state === 'open') close();
   });
